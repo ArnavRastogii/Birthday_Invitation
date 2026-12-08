@@ -4,12 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arnav’s Birthday Bash 🎂</title>
-<meta name="claude:search" content="A playful birthday party invitation page for Arnav’s birthday on 8 December at 8 PM at Parv’s house. It has a live countdown, flip-able playing cards listing indoor games like Teen Patti, Rummy and UNO, confetti, and a WhatsApp share button. Dark casino-night look with gold and red accents.">
 <style>
 :root{--bg:#10131f;--card:#fffaf0;--ink:#1b1b2b;--gold:#ffc83d;--red:#e63950;--text:#f6f1e7;--muted:#b9b4c8;--surface:#1b2033;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#10131f}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at 20% 0%,#2a1d4a,var(--bg) 60%);color:var(--text);font-family:"Trebuchet MS",system-ui,sans-serif;text-align:center;overflow-x:hidden;min-height:100vh}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
@@ -84,7 +81,8 @@ cd.innerHTML=[[h,"HRS"],[m,"MIN"],[s,"SEC"]].map(function(x){return"<div>"+Strin
 msg.textContent="Countdown to the party ⏳"}
 tick();setInterval(tick,1000);
 
-document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent("Arnav’s Birthday Bash 🎂 – 8 Dec, 8 PM at Parv’s house. Cards & games! I’m coming 🎉");
+// WhatsApp button: your number (country code 91, no + sign)
+document.getElementById("wa").href="https://wa.me/918630599136?text="+encodeURIComponent("Arnav’s Birthday Bash 🎂 – 8 Dec, 8 PM at Parv’s house. Cards & games! I’m coming 🎉");
 
 var c=document.getElementById("c"),x=c.getContext("2d"),P=[];
 function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener("resize",rs);
