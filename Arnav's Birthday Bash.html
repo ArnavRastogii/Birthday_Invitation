@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arnav’s Birthday Bash 🎂</title>
+<meta name="claude:search" content="A playful birthday party invitation page for Arnav’s birthday on 8 December at 8 PM at Parv’s house. It has a live countdown, flip-able playing cards listing indoor games like Teen Patti, Rummy and UNO, confetti, and a WhatsApp share button. Dark casino-night look with gold and red accents.">
+<style>
+:root{--bg:#10131f;--card:#fffaf0;--ink:#1b1b2b;--gold:#ffc83d;--red:#e63950;--text:#f6f1e7;--muted:#b9b4c8;--surface:#1b2033;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#10131f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#2a1d4a,var(--bg) 60%);color:var(--text);font-family:"Trebuchet MS",system-ui,sans-serif;text-align:center;overflow-x:hidden;min-height:100vh}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.tag{display:inline-block;background:var(--red);padding:6px 14px;border-radius:99px;font-weight:700;letter-spacing:2px;font-size:.8rem}
+h1{font-family:Georgia,serif;font-size:clamp(2.4rem,10vw,4.6rem);margin:14px 0 4px;color:var(--gold);line-height:1.05;text-shadow:0 4px 0 #8a3a00}
+.sub{color:var(--muted);font-size:1.1rem;margin:0 0 22px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.info div{background:var(--surface);border:2px dashed var(--gold);border-radius:16px;padding:14px}
+.info b{display:block;font-size:1.5rem;margin-top:4px}
+#cd{display:flex;justify-content:center;gap:10px;margin:18px 0}
+#cd div{background:var(--card);color:var(--ink);border-radius:12px;padding:10px 0;width:76px;font-size:1.7rem;font-weight:800}
+#cd small{display:block;font-size:.65rem;letter-spacing:1px;color:var(--red)}
+#msg{font-size:1.2rem;color:var(--gold);min-height:1.6em}
+h2{font-family:Georgia,serif;color:var(--gold);margin:38px 0 4px}
+.hint{color:var(--muted);margin:0 0 16px;font-size:.9rem}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.flip{perspective:700px;height:170px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;border:3px solid var(--gold)}
+.f{background:var(--card);color:var(--ink)}
+.f .s{font-size:2.4rem}
+.f .n{font-weight:800;margin-top:6px}
+.red .s,.red .n{color:var(--red)}
+.b{background:repeating-linear-gradient(45deg,var(--red),var(--red) 8px,#b92a3e 8px,#b92a3e 16px);transform:rotateY(180deg);color:#fff;font-weight:700;font-size:.9rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.btn{background:var(--gold);color:#2b1a00;border:0;border-radius:99px;padding:14px 24px;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--red);color:#fff}
+.foot{margin-top:40px;color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="wrap">
+  <span class="tag">YOU’RE INVITED</span>
+  <h1>Arnav’s Birthday Bash 🎂</h1>
+  <p class="sub">Cards, games, snacks &amp; full masti. Don’t be late!</p>
+
+  <div class="info">
+    <div>📅 Date<b>8 Dec</b>Today!</div>
+    <div>⏰ Time<b>8:00 PM</b>Sharp</div>
+    <div>📍 Venue<b>Parv’s House</b>Get-together</div>
+  </div>
+
+  <div id="cd"></div>
+  <div id="msg"></div>
+
+  <h2>🃏 Tonight’s Games</h2>
+  <p class="hint">Tap a card to flip it</p>
+  <div class="games" id="games"></div>
+
+  <div class="btns">
+    <button class="btn" id="party">🎉 Confetti!</button>
+    <a class="btn alt" id="wa" target="_blank" rel="noopener">✅ I’m coming (WhatsApp)</a>
+  </div>
+  <p class="foot">Bring your best mood &amp; your poker face 😎<br>— Arnav</p>
+</div>
+<script>
+var G=[["♠","Teen Patti","Bluff big, win bigger. Chips only!"],["♥","Rummy","Sequences, sets &amp; sneaky discards."],["♦","UNO","Draw 4 is a friendship test."],["♣","Bluff","Cards down, lies up!"],["♠","Ludo","Roll a six or cry trying."],["♥","Carrom","Strike, pocket, repeat."],["♦","Dumb Charades","No talking. Only drama."],["♣","Truth or Dare","Brave hearts only 😈"]];
+var gm=document.getElementById("games");
+G.forEach(function(g,i){var r=(g[0]==="♥"||g[0]==="♦")?" red":"";var b=document.createElement("button");b.className="flip";
+b.innerHTML='<div class="in"><div class="f'+r+'"><div class="s">'+g[0]+'</div><div class="n">'+g[1]+'</div></div><div class="b">'+g[2]+'</div></div>';
+b.onclick=function(){b.classList.toggle("on")};gm.appendChild(b)});
+
+var t=new Date();t.setHours(20,0,0,0);
+var cd=document.getElementById("cd"),msg=document.getElementById("msg");
+function tick(){var d=t-new Date();
+if(d<=0){cd.innerHTML="";msg.textContent="🎊 The party is ON! Come on over!";return}
+var h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
+cd.innerHTML=[[h,"HRS"],[m,"MIN"],[s,"SEC"]].map(function(x){return"<div>"+String(x[0]).padStart(2,"0")+"<small>"+x[1]+"</small></div>"}).join("");
+msg.textContent="Countdown to the party ⏳"}
+tick();setInterval(tick,1000);
+
+document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent("Arnav’s Birthday Bash 🎂 – 8 Dec, 8 PM at Parv’s house. Cards & games! I’m coming 🎉");
+
+var c=document.getElementById("c"),x=c.getContext("2d"),P=[];
+function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener("resize",rs);
+function boom(){for(var i=0;i<140;i++)P.push({x:Math.random()*c.width,y:-10-Math.random()*c.height*.5,v:2+Math.random()*4,w:6+Math.random()*6,a:Math.random()*6,col:["#ffc83d","#e63950","#4cc9f0","#7bd389","#fff"][i%5]});if(!run)loop()}
+var run=false;
+function loop(){run=true;x.clearRect(0,0,c.width,c.height);
+P.forEach(function(p){p.y+=p.v;p.a+=.1;p.x+=Math.sin(p.a);x.fillStyle=p.col;x.fillRect(p.x,p.y,p.w,p.w*.6)});
+P=P.filter(function(p){return p.y<c.height+20});
+if(P.length)requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,c.width,c.height)}}
+document.getElementById("party").onclick=boom;boom();
+</script>
+</body>
+</html>
